@@ -36,8 +36,10 @@ CREATE TABLE IF NOT EXISTS TE(
     ProductNo CHAR(6) NOT NULL,
     PRIMARY KEY (TECode),
     
-    FOREIGN KEY (ApplNo, ProductNo)
-	REFERENCES Products (ApplNo, ProductNo)
+    FOREIGN KEY (ProductNo)
+	REFERENCES Products (ProductNo)
+	ON DELETE CASCADE
+	ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS MarketingStatus(
@@ -46,17 +48,16 @@ CREATE TABLE IF NOT EXISTS MarketingStatus(
 	MarketingStatusID int NOT NULL,
     PRIMARY KEY (MarketingStatusId),
     
-    FOREIGN KEY (ApplNo, ProductNo)
-    REFERENCES PRODUCTS (ApplNo, ProductNo)
+    FOREIGN KEY (ProductNo)
+    REFERENCES PRODUCTS (ProductNo)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS MarketingStatus_Lookup(
     MarketingStatusID INT AUTO_INCREMENT,
     MarketingStatusDescription VARCHAR(200) NOT NULL,
-    PRIMARY KEY (MarketingStatusID),
-    
-    FOREIGN KEY (MarketingStatusID)
-    REFERENCES MarketingStatus(MarketingStatusID)
+    PRIMARY KEY (MarketingStatusID)
 );
 
 CREATE TABLE IF NOT EXISTS ApplicationDocs(
@@ -72,6 +73,8 @@ CREATE TABLE IF NOT EXISTS ApplicationDocs(
     
     FOREIGN KEY (ApplNo)
     REFERENCES Applications(ApplNo)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS Submissions(
@@ -87,6 +90,8 @@ CREATE TABLE IF NOT EXISTS Submissions(
     
     FOREIGN KEY (ApplNo)
     REFERENCES Applications(ApplNo)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS Join_Submission_ActionType_Lookup(
@@ -97,8 +102,10 @@ CREATE TABLE IF NOT EXISTS Join_Submission_ActionType_Lookup(
 	ActionTypes_LookupID int NOT NULL,
 	PRIMARY KEY (J_SubmissionActionTypeID),
     
-    FOREIGN KEY (SubmissionNo, SubmissionType, ApplNo)
-    REFERENCES Submissions(SubmissionNo, SubmissionType, ApplNo)
+    FOREIGN KEY (SubmissionNo)
+    REFERENCES Submissions(SubmissionNo)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS SubmissionPropertyType(
@@ -109,18 +116,17 @@ CREATE TABLE IF NOT EXISTS SubmissionPropertyType(
 	SubmissionPropertyTypeID int NOT NULL,
     PRIMARY KEY (SubmissionPropertyTypeID),
     
-    FOREIGN KEY (ApplNo, SubmissionType, SubmissionNo)
-    REFERENCES Submissions(ApplNo, SubmissionType, SubmissionNo)
+    FOREIGN KEY (SubmissionNo)
+    REFERENCES Submissions(SubmissionNo)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS SubmissionClass_Lookup(
 	SubmissionClassCodeID int AUTO_INCREMENT NOT NULL,
 	SubmissionClassCode varchar(50) NOT NULL,
 	SubmissionClassCodeDescription varchar(500),
-    PRIMARY KEY (SubmissionClassCodeID),
-    
-    FOREIGN KEY (SubmissionClassCodeID)
-    REFERENCES Submissions(SubmissionClassCodeID)
+    PRIMARY KEY (SubmissionClassCodeID)
 );
 
 CREATE TABLE IF NOT EXISTS ActionTypes_Lookup(
@@ -128,10 +134,7 @@ CREATE TABLE IF NOT EXISTS ActionTypes_Lookup(
 	ActionTypes_LookupDescription varchar(100) NOT NULL,
 	SupplCategoryLevel1Code varchar(100) NULL,
 	SupplCategoryLevel2Code varchar(100) NULL,
-    PRIMARY KEY (ActionTypes_LookupID),
-    
-    FOREIGN KEY (Actiontype_LookupID)
-    REFERENCES Join_Submission_ActionType_Lookup(Actiontype_LookupID)
+    PRIMARY KEY (ActionTypes_LookupID)
 );
 
 CREATE TABLE IF NOT EXISTS ApplicationsDocsType_Lookup(
