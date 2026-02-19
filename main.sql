@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS MarketingStatus(
     PRIMARY KEY (MarketingStatusId),
     
     FOREIGN KEY (ProductNo)
-    REFERENCES PRODUCTS (ProductNo)
+    REFERENCES Products (ProductNo)
     ON DELETE CASCADE
     ON UPDATE CASCADE
 );
