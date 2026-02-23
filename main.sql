@@ -204,7 +204,7 @@ CREATE TABLE IF NOT EXISTS MarketingStatus(
 	ApplNo char(6) NOT NULL,
 	ProductNo char(6) NOT NULL,
 	MarketingStatusID int NOT NULL,
-    PRIMARY KEY (MarketingStatusId),
+    PRIMARY KEY (ApplNo, ProductNo),
     
     FOREIGN KEY (ProductNo)
     REFERENCES Products (ProductNo)
@@ -244,7 +244,7 @@ CREATE TABLE IF NOT EXISTS Submissions(
 	SubmissionStatusDate datetime,
 	SubmissionsPublicNotes text,
 	ReviewPriority ENUM('Standard', 'Priority'),
-    PRIMARY KEY (SubmissionNo),
+    PRIMARY KEY (ApplNo, SubmissionType, SubmissionNo),
     
     FOREIGN KEY (ApplNo)
     REFERENCES Applications(ApplNo)
@@ -252,19 +252,6 @@ CREATE TABLE IF NOT EXISTS Submissions(
     ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS Join_Submission_ActionType_Lookup(
-	J_SubmissionActionTypeID int AUTO_INCREMENT NOT NULL,
-	SubmissionNo int NOT NULL,
-	SubmissionType char(10) NOT NULL,
-	ApplNo char(6) NOT NULL,
-	ActionTypes_LookupID int NOT NULL,
-	PRIMARY KEY (J_SubmissionActionTypeID),
-    
-    FOREIGN KEY (SubmissionNo)
-    REFERENCES Submissions(SubmissionNo)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE
-);
 
 CREATE TABLE IF NOT EXISTS SubmissionPropertyType(
 	ApplNo char(6) NOT NULL,
@@ -274,8 +261,8 @@ CREATE TABLE IF NOT EXISTS SubmissionPropertyType(
 	SubmissionPropertyTypeID int NOT NULL,
     PRIMARY KEY (SubmissionPropertyTypeID),
     
-    FOREIGN KEY (SubmissionNo)
-    REFERENCES Submissions(SubmissionNo)
+    FOREIGN KEY (ApplNo, SubmissionType, SubmissionNo)
+    REFERENCES Submissions(ApplNo, SubmissionType, SubmissionNo)
     ON DELETE CASCADE
     ON UPDATE CASCADE
 );
@@ -286,7 +273,7 @@ CREATE TABLE IF NOT EXISTS SubmissionClass_Lookup(
 	SubmissionClassCodeDescription varchar(500),
     PRIMARY KEY (SubmissionClassCodeID)
 );
-/* i made a joint table so we can have a many to many table, if that doesnt work for u guys then this codes still here , its also referenced later but again you can just remove it */
+
 CREATE TABLE IF NOT EXISTS ActionTypes_Lookup(
 	ActionTypes_LookupID int AUTO_INCREMENT NOT NULL,
 	ActionTypes_LookupDescription varchar(100) NOT NULL,
