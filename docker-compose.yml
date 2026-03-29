@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db_local:
+    image: mysql:8.0
+    container_name: fda_db_local
+    environment:
+      MYSQL_ROOT_PASSWORD: localpassword
+      MYSQL_DATABASE: defaultdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./main.sql:/docker-entrypoint-initdb.d/1-main.sql
+      - ./data:/data
+    command: 
+      - --local-infile=1
+
+  pma_local:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: fda_pma_local
+    environment:
+      PMA_HOST: db_local
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: localpassword
+    ports:
+      - "8080:80"
+    depends_on:
+      - db_local
+
+  pma_cloud:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: fda_pma_cloud
+    environment:
+      PMA_HOST: mysql-70d20bf-charlotte-8742.b.aivencloud.com
+      PMA_PORT: 26335
+      PMA_USER: avnadmin
+      PMA_PASSWORD: AVNS_Wd5eBrZ7103Hu7Pwi4L
+      PMA_ABSOLUTE_URI: http://localhost:8081
+    ports:
+      - "8081:80"
