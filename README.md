@@ -3,7 +3,7 @@
 ## Project Overview
 This repository contains a fully containerized, reproducible SQL environment for analyzing FDA Drug Approval and Active Ingredient (`FDALabel`) data. It provides the schemas, mapping architecture, seeding scripts, and Jupyter notebooks necessary to query tens of thousands of FDA product registrations programmatically. 
 
-Dataset 1: Drugs@FDA (dafdata20260211) Drugs@FDA is a publicly maintained database from the FDA's Center for Drug Evaluation and Research (CDER). It is the official administrative record of every drug application the FDA has received and acted on, updated every weekday morning. The download consists of 12 tab-delimited text tables. 
+Dataset 1: Drugs@FDA (dafdata20260211) Drugs@FDA is a publicly maintained database from the FDA's Center for Drug Evaluation and Research (CDER). It is the official administrative record of every drug application the FDA has received and acted on since 1939, updated every weekday morning. The download consists of 12 tab-delimited text tables. 
 
 Dataset 2: FDA Drug Label / Active Ingredients (activeingredients20260219) Sourced from DailyMed, the FDA's official repository of structured drug labeling information. Where Drugs@FDA records what was approved and when, FDALabel records what the drug is; its active ingredients, dosage form, route of administration, pharmacologic class, marketing category, NDC codes, and links to the full structured label text.
 
@@ -88,3 +88,11 @@ The following is the live row-count breakdown as of the final modernization sync
 | TE | 25,610 |
 
 *Note: The `FDALabel_Product_Map` is a junction table representing nearly 4 million many-to-many relationship mappings between drug products and their respective active ingredients.*
+
+## Conclusion
+
+This project was as much a data engineering challenge as it was a SQL analysis. The most important lesson we took away is that the quality of your analytical output is bounded by the quality of your data pipeline. Two datasets, no shared key, and no obvious path to connecting them. The regex bridge was not something we anticipated needing when we started; it emerged as a requirement once we understood the actual shape of the data.
+
+From the SQL side, the most valuable technical takeaway was understanding when standard aggregation breaks down and a window function becomes necessary. Queries like Q17 and Q18 are not just syntactically different from a GROUP BY approach, as they answer questions that a GROUP BY approach structurally cannot answer. Ranking sponsors within independent application type categories, or computing a running cumulative total while preserving the per-year row, requires the engine to operate across a defined window of rows rather than collapsing them. That distinction between aggregation and windowing was the clearest conceptual growth across the project.
+
+If we were to extend this project, some improvements would be sponsor name normalization to resolve duplicates like Genentech versus Genentech Inc, a false positive audit on the bridge table to validate match precision rather than just coverage, and NDC code matching as a supplementary join path to recover some of the 8.8% of unmatched records. Each of those would meaningfully improve the analytical integrity of the cross-dataset queries.
