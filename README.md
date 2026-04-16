@@ -3,6 +3,17 @@
 ## Project Overview
 This repository contains a fully containerized, reproducible SQL environment for analyzing FDA Drug Approval and Active Ingredient (`FDALabel`) data. It provides the schemas, mapping architecture, seeding scripts, and Jupyter notebooks necessary to query tens of thousands of FDA product registrations programmatically. 
 
+Dataset 1: Drugs@FDA (dafdata20260211) Drugs@FDA is a publicly maintained database from the FDA's Center for Drug Evaluation and Research (CDER). It is the official administrative record of every drug application the FDA has received and acted on, updated every weekday morning. The download consists of 12 tab-delimited text tables. 
+
+Dataset 2: FDA Drug Label / Active Ingredients (activeingredients20260219) Sourced from DailyMed, the FDA's official repository of structured drug labeling information. Where Drugs@FDA records what was approved and when, FDALabel records what the drug is; its active ingredients, dosage form, route of administration, pharmacologic class, marketing category, NDC codes, and links to the full structured label text.
+
+Combined system total: approximately 817,716 rows across 13 tables.
+
+Data source links:
+Drugs@FDA Data Files: https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files
+DailyMed (FDA Drug Labels): https://dailymed.nlm.nih.gov/dailymed/
+
+
 ## Data Architecture
 The data system is powered by a relational logic mapping tying two historically disparate datasets together:
 1.  **The DrugsFDA Database:** Standard FDA schemas encompassing `Applications`, `Products`, `Submissions`, `TE`, `MarketingStatus`, and `ApplicationDocs`.
