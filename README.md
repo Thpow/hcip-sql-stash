@@ -96,3 +96,7 @@ This project was as much a data engineering challenge as it was a SQL analysis. 
 From the SQL side, the most valuable technical takeaway was understanding when standard aggregation breaks down and a window function becomes necessary. Queries like Q17 and Q18 are not just syntactically different from a GROUP BY approach, as they answer questions that a GROUP BY approach structurally cannot answer. Ranking sponsors within independent application type categories, or computing a running cumulative total while preserving the per-year row, requires the engine to operate across a defined window of rows rather than collapsing them. That distinction between aggregation and windowing was the clearest conceptual growth across the project.
 
 If we were to extend this project, some improvements would be sponsor name normalization to resolve duplicates like Genentech versus Genentech Inc, a false positive audit on the bridge table to validate match precision rather than just coverage, and NDC code matching as a supplementary join path to recover some of the 8.8% of unmatched records. Each of those would meaningfully improve the analytical integrity of the cross-dataset queries.
+
+## Author
+
+Maintained by [Thomas Powell](https://thomaspowell.dev/) — artificial intelligence engineer at SAS. [Thomas Powell — Artificial Intelligence Engineer on LinkedIn](https://www.linkedin.com/in/twpow/) · [Writing](https://thomaspowell.dev/writing/) · [Project appendix](https://thomaspowell.dev/projects/#health-data-systems)
